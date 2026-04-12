@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>閱境 AI - 你的沉浸式閱讀入口</title>
+    
+    <!-- Tailwind CSS & Material Icons -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Live2D 相關庫 -->
+    <script src="https://cdn.jsdelivr.net/gh/dylanNew/live2d/webgl/Live2D/lib/live2d.min.js"></script>
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.2/dist/browser/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display-lipsyncpatch/dist/index.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #855400;
+            --secondary: #3b6934;
+            --tertiary: #00658d;
+            --surface: #fdf9f4;
+            --surface-variant: #e6e2dd;
+            --on-surface: #1c1c19;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Manrope', 'Noto Sans TC', sans-serif;
+            background-color: var(--surface);
+            color: var(--on-surface);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Live2D 容器 */
+        .live2d-container {
+            width: 100%;
+            max-width: 300px;
+            height: 400px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 221, 183, 0.3) 0%, rgba(188, 240, 174, 0.3) 100%);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+        
+        .live2d-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 對話氣泡 */
+        .dialogue-bubble {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dialogue-bubble.user {
+            background: var(--primary);
+            color: white;
+            border-left: none;
+            border-right: 4px solid var(--primary);
+            margin-left: auto;
+            max-width: 80%;
+        }
+        
+        .dialogue-bubble.assistant {
+            background: white;
+            max-width: 85%;
+        }
+        
+        /* 情緒標籤 */
+        .mood-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            margin: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--surface-variant);
+            background: white;
+        }
+        
+        .mood-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .mood-tag.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* 動態展間卡片 */
+        .showcase-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .showcase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        .showcase-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .showcase-card-content {
+            padding: 1.25rem;
+        }
+        
+        .showcase-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--on-surface);
+        }
+        
+        .showcase-card-insight {
+            font-size: 0.875rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* 按鈕 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #6b4200;
+            box-shadow: 0 4px 12px rgba(133, 84, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #2d5227;
+            box-shadow: 0 4px 12px rgba(59, 105, 52, 0.3);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--surface-variant);
+            color: var(--on-surface);
+            background: white;
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* 輸入框 */
+        .input-box {
+            display: flex;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        
+        .input-box input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--surface-variant);
+            border-radius: 0.75rem;
+            font-family: 'Manrope', 'Noto Sans TC', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* 分頁導航 */
+        .tab-navigation {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--surface-variant);
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        /* 加載動畫 */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+        }
+        
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .dialogue-bubble.user {
+                max-width: 90%;
+            }
+            
+            .dialogue-bubble.assistant {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- 頂部導航欄 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-surface-variant">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-2xl" style="color: var(--primary);">library_books</span>
+                <h1 class="text-xl font-bold" style="color: var(--on-surface);">閱境 AI</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="btn btn-outline" onclick="showHealthCheck()">系統檢查</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主容器 -->
+    <div class="pt-20 pb-8">
+        <!-- 情景導引頁面 -->
+        <div id="mood-guide-page" class="page-section">
+            <div class="max-w-6xl mx-auto px-4 py-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">今天過得好嗎？</h2>
+                    <p class="text-gray-600">選擇你現在的心情，讓 AI 推薦最適合的書籍</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <!-- Live2D 虛擬角色 -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="live2d-container">
+                            <canvas id="live2d-canvas"></canvas>
+                        </div>
+                        <div class="dialogue-bubble assistant mt-6 text-center" style="max-width: 100%;">
+                            <p id="live2d-dialogue">嗨！我是你的閱讀伴侶。告訴我你現在的感受，我會為你推薦最合適的書籍。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 心情選擇區 -->
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-xl font-bold mb-4">選擇你的心情</h3>
+                        <div class="space-y-3 mb-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">常見心情</h4>
+                                <div id="mood-tags-container" class="flex flex-wrap gap-2">
+                                    <button class="mood-tag" onclick="selectMood('迷茫')">🤔 迷茫</button>
+                                    <button class="mood-tag" onclick="selectMood('焦慮')">😰 焦慮</button>
+                                    <button class="mood-tag" onclick="selectMood('疲憊')">😴 疲憊</button>
+                                    <button class="mood-tag" onclick="selectMood('尋找靈感')">💡 尋找靈感</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 情景導引流程 -->
+                        <div id="guidance-section" class="space-y-4" style="display: none;">
+                            <h4 class="font-semibold">幫我更好地了解你</h4>
+                            <div id="guidance-question" class="bg-white p-4 rounded-lg border border-surface-variant"></div>
+                            <div id="guidance-answers" class="space-y-2"></div>
+                            <button class="btn btn-primary w-full" onclick="submitGuidance()" id="submit-guidance-btn" style="display: none;">提交答案</button>
+                        </div>
+                        
+                        <!-- 推薦結果 -->
+                        <div id="recommendation-section" class="space-y-4" style="display: none;">
+                            <h4 class="font-semibold">根據你的情況，我推薦：</h4>
+                            <div id="recommendation-message" class="bg-primary-fixed/20 p-4 rounded-lg border border-primary-fixed"></div>
+                            <div id="recommendation-books" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 動態展間頁面 -->
+        <div id="showcase-page" class="page-section" style="display: none;">
+            <div class="max-w-6xl mx-auto px-4 py-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-2">AI 動態展間</h2>
+                    <p class="text-gray-600">探索精選書籍的 AI 核心洞察</p>
+                </div>
+                
+                <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </div>
+        
+        <!-- 繪本生成頁面 -->
+        <div id="storybook-page" class="page-section" style="display: none;">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-2">AI 個人化繪本</h2>
+                    <p class="text-gray-600">輸入你的故事想法，AI 將為你生成獨特的繪本</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block font-semibold mb-2">故事主題 *</label>
+                            <input type="text" id="storybook-summary" placeholder="例如：一個關於小兔子尋找家園的冒險故事" class="w-full">
+                        </div>
+                        
+                        <div>
+                            <label class="block font-semibold mb-2">繪本風格</label>
+                            <select id="storybook-style" class="w-full px-4 py-2 border-2 border-surface-variant rounded-lg">
+                                <option value="watercolor style">水彩風格</option>
+                                <option value="pencil drawing style">鉛筆素描風格</option>
+                                <option value="oil painting style">油畫風格</option>
+                                <option value="anime style">動漫風格</option>
+                                <option value="illustration style">插畫風格</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block font-semibold mb-2">繪本標題</label>
+                            <input type="text" id="storybook-title" placeholder="為你的繪本取個名字" class="w-full">
+                        </div>
+                        
+                        <button class="btn btn-primary w-full" onclick="generateStorybook()">
+                            <span class="material-symbols-outlined">auto_stories</span>
+                            生成我的繪本
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 生成結果 -->
+                <div id="storybook-result" style="display: none;" class="mt-8">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div id="storybook-viewer" class="space-y-6 p-8">
+                            <!-- 繪本頁面將在這裡顯示 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 未讀焦慮管理頁面 -->
+        <div id="unread-page" class="page-section" style="display: none;">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-2">未讀書單挑戰</h2>
+                    <p class="text-gray-600">把未讀焦慮轉化為閱讀動力</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 啟動 AI 伴讀 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-4xl" style="color: var(--primary);">psychology</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-3">AI 伴讀啟動</h3>
+                        <p class="text-gray-600 text-center mb-4">每天有 AI 伴讀陪伴，讓閱讀變成一種習慣</p>
+                        <button class="btn btn-primary w-full" onclick="startAICompanion()">啟動伴讀</button>
+                    </div>
+                    
+                    <!-- 數位斷捨離 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-4xl" style="color: var(--secondary);">local_atm</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-3">數位斷捨離</h3>
+                        <p class="text-gray-600 text-center mb-4">放下未讀書籍，獲得積分折抵，輕鬆重新開始</p>
+                        <button class="btn btn-secondary w-full" onclick="startPointsRedemption()">兌換點數</button>
+                    </div>
+                </div>
+                
+                <div id="unread-challenge-result" style="display: none;" class="mt-8 space-y-4"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部標籤導航 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-surface-variant">
+        <div class="max-w-6xl mx-auto px-4 flex justify-around">
+            <button class="tab-button active" onclick="switchPage('mood-guide-page')">
+                <span class="material-symbols-outlined">favorite</span>
+                <span class="text-sm">情景導引</span>
+            </button>
+            <button class="tab-button" onclick="switchPage('showcase-page')">
+                <span class="material-symbols-outlined">gallery</span>
+                <span class="text-sm">動態展間</span>
+            </button>
+            <button class="tab-button" onclick="switchPage('storybook-page')">
+                <span class="material-symbols-outlined">auto_stories</span>
+                <span class="text-sm">生成繪本</span>
+            </button>
+            <button class="tab-button" onclick="switchPage('unread-page')">
+                <span class="material-symbols-outlined">bookmark_add</span>
+                <span class="text-sm">未讀挑戰</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,23 +1,67 @@
-# 環境變數
-.env
-
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-.venv/
-venv/
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
 *.egg-info/
+.installed.cfg
+*.egg
 
-# Node.js
-node_modules/
-.next/
-out/
+# 虛擬環境
+venv/
+ENV/
+env/
+.venv
 
-# 儲存空間（圖片不進版控）
-storage/books/
-
-# 系統檔
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 .DS_Store
-Thumbs.db
+
+# 應用特定
+audio_files/
+storybook_workspace/
+.env
+.env.local
+mock_database.json
+
+# 模型文件（太大）
+models/
+*.bin
+*.ckpt
+*.pt
+*.pth
+
+# 日誌
 *.log
+logs/
+
+# 臨時文件
+*.tmp
+temp/
+.cache/
+
+# Node（如果有前端依賴）
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 編譯文件
+*.pyc
+*.pyo

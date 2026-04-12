@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>閱境 AI - 你的數位閱讀庇護所</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#524436",
+                        "on-background": "#1c1c19",
+                        "background": "#fdf9f4",
+                        "on-secondary-fixed": "#002201",
+                        "on-primary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#00425e",
+                        "surface-container-high": "#ebe8e3",
+                        "surface-container-highest": "#e6e2dd",
+                        "primary-fixed": "#ffddb7",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e6e2dd",
+                        "inverse-on-surface": "#f4f0eb",
+                        "secondary-fixed": "#bcf0ae",
+                        "on-surface": "#1c1c19",
+                        "surface-tint": "#855400",
+                        "primary-fixed-dim": "#ffb95d",
+                        "primary-container": "#e29930",
+                        "on-tertiary-fixed-variant": "#004c6b",
+                        "outline": "#847463",
+                        "secondary-container": "#b9eeab",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#ddd9d5",
+                        "secondary": "#3b6934",
+                        "surface-container-low": "#f7f3ee",
+                        "outline-variant": "#d7c3b0",
+                        "surface-container": "#f1ede8",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fdf9f4",
+                        "inverse-surface": "#31302d",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#583600",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#23501e",
+                        "on-tertiary-fixed": "#001e2d",
+                        "inverse-primary": "#ffb95d",
+                        "tertiary": "#00658d",
+                        "surface": "#fdf9f4",
+                        "on-secondary-container": "#3f6d38",
+                        "tertiary-fixed": "#c6e7ff",
+                        "on-primary-fixed": "#2a1700",
+                        "primary": "#855400",
+                        "tertiary-fixed-dim": "#83cfff",
+                        "secondary-fixed-dim": "#a1d494",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#4ab2ea",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "Noto Sans TC"],
+                        "body": ["Manrope", "Noto Sans TC"],
+                        "label": ["Manrope", "Noto Sans TC"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', 'Noto Sans TC', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-nav { background: rgba(253, 249, 244, 0.8); backdrop-filter: blur(20px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed min-h-screen pb-32">
+<!-- TopAppBar -->
+<nav class="bg-[#fdf9f4]/80 dark:bg-stone-900/80 backdrop-blur-xl docked full-width top-0 z-50 sticky no-border background-shift">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-amber-700 dark:text-amber-500">menu</span>
+<span class="text-2xl font-bold tracking-[0.02em] text-[#1c1c19] dark:text-stone-100">閱境 AI</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Alan" data-alt="close-up portrait of a young man with a friendly expression in soft, natural morning light with blurred indoor background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANN8frgQLDJJ6v3pKCpKZ6rpJa-IoEDmJFNLrt5A8954V-xJ9cUNW70_x-xG9-KcJraeCqzMuuHBy87X2RGjt-G20516FVEeCegWFsBowBF0_-ISFlfuc-BWgo19dyBkWb-c2Xj1oeOQib590GZLl18Ju9OWYqwsoSAvlHt8BhKS6oK3qq4UvGJbS80IL9LMo1nFvrEVcH-hnnuc2ml70XKXpbkDeMnxxCJfx5Yz9JP8FUnidmWp049Hpp0swPzRblWPpVRGH0TS8"/>
+</div>
+</div>
+</nav>
+<main class="max-w-xl mx-auto px-6 pt-8 space-y-12">
+<!-- Greeting Section -->
+<section class="space-y-2">
+<p class="text-on-surface-variant font-medium tracking-wide">下午好，Alan</p>
+<h1 class="text-3xl font-extrabold text-on-surface leading-tight tracking-tight">Alan，今天過得好嗎？</h1>
+</section>
+<!-- Mood Search Section -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold tracking-wider text-on-surface">現在的心情是...</h2>
+</div>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-primary text-on-primary font-bold shadow-md transform scale-100 active:scale-95 transition-all">
+                    迷茫時
+                </button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors">
+                    想逃離現實
+                </button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors">
+                    有點焦慮
+                </button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors">
+                    尋找靈感
+                </button>
+</div>
+</section>
+<!-- AI Book Showroom -->
+<section class="space-y-6">
+<div class="flex items-end justify-between px-1">
+<h2 class="text-xl font-bold tracking-tight">為迷茫的你挑選</h2>
+<span class="text-sm font-medium text-primary flex items-center gap-1">查看更多 <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+</div>
+<div class="flex gap-6 overflow-x-auto no-scrollbar -mx-6 px-6">
+<!-- Book Card 1 -->
+<div class="flex-shrink-0 w-72 group">
+<div class="relative h-96 rounded-2xl overflow-hidden shadow-lg transition-transform group-hover:scale-[1.02] duration-500">
+<img alt="Book Cover" class="absolute inset-0 w-full h-full object-cover" data-alt="aesthetic close-up of a book cover with minimalist typography on a textured cream paper background with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD81_UPFMb1v_FzeuAVSIzRowP8jvcbVDio1ggoCA5BhEcHmYwwhvZFslDjBorxKPyYbVcl25uZrL0fbzJOf0T2eNT3NoWjBG3u7_SWPFArkBsbupoR_KToirKeoXG-GS9VsKYkf84pxtLgiJwwP62AP6l6AloEK97aO5szUeoLhloWsnAL0sopBaVxLiVDdUt5C5bUtZlIPndbeAPGChWLorldJIo0EhrdogNp9b3IntVATj3aaJo44PuuSSg0rnB_K6xB62-piA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-6 space-y-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/90 backdrop-blur-md text-on-primary-container text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                AI 推薦
+                            </div>
+<h3 class="text-white text-xl font-bold leading-tight">深夜食堂的療癒學</h3>
+<p class="text-white/80 text-sm leading-relaxed line-clamp-2">迷茫時，先給自己一個暫時喘息的擁抱。</p>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant/20 text-xs font-medium text-on-surface-variant">
+                            AI 摘要: 預計 2 小時完讀
+                        </div>
+</div>
+</div>
+<!-- Book Card 2 -->
+<div class="flex-shrink-0 w-72 group">
+<div class="relative h-96 rounded-2xl overflow-hidden shadow-lg transition-transform group-hover:scale-[1.02] duration-500">
+<img alt="Book Cover" class="absolute inset-0 w-full h-full object-cover" data-alt="a stack of classic books with worn edges on a dark wooden table in a moody, dimly lit library setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbiyGBulgrt8t9PskF4Bje7aW7fkk8TUUn8cpYC-Ff97kngkeq4zTMPIZlsH_1f0WDqDce66sxZUCUx9_4rydJhu44ko1e-RjcduTIcjKHpAUhlIUfbpPwk9o-5FVaNCZYuMljJPKH2weiiYdU0GUr5xl5thUj-obcdO2I8IgSnsJt0w-RHfmcYrWPOH9eZexdFN7CEoApRGm8_BS5qy2bOng9f-RNNEmweARqDJGbtNtm7d42emofm_IFI0GzQFd_FSanS6nChTs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-6 space-y-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/90 backdrop-blur-md text-on-primary-container text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                AI 推薦
+                            </div>
+<h3 class="text-white text-xl font-bold leading-tight">流浪者之歌</h3>
+<p class="text-white/80 text-sm leading-relaxed line-clamp-2">在尋找自我的路上，所有的迷失都是必經的風景。</p>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant/20 text-xs font-medium text-on-surface-variant">
+                            AI 摘要: 預計 3.5 小時完讀
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Unread Anxiety Zone -->
+<section class="bg-surface-container-low rounded-2xl p-6 space-y-6 relative overflow-hidden">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl">priority_high</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-on-surface">未讀書單挑戰</h2>
+<p class="text-sm text-on-surface-variant">別讓好書在角落蒙塵</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm font-bold text-on-surface-variant">《原子習慣》- 停滯 14 天</span>
+<span class="text-xs font-bold text-secondary">35%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-on-primary font-bold shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">bolt</span>
+                    啟動 AI 伴讀
+                </button>
+<button class="flex items-center justify-center gap-2 py-3 rounded-xl bg-surface-container-highest text-on-surface font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">delete_sweep</span>
+                    斷捨離換紅利
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#fdf9f4]/80 dark:bg-stone-900/80 backdrop-blur-xl border-t-[0.5px] border-amber-900/10 dark:border-white/5" style="box-shadow: 0px -12px 32px rgba(82, 68, 54, 0.08);">
+<div class="flex flex-col items-center justify-center bg-amber-100 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 rounded-2xl px-5 py-2 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-[10px] font-medium tracking-tight mt-1">探索</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#524436] dark:text-stone-400 px-5 py-2 hover:text-amber-600 dark:hover:text-amber-300">
+<span class="material-symbols-outlined">import_contacts</span>
+<span class="text-[10px] font-medium tracking-tight mt-1">書櫃</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#524436] dark:text-stone-400 px-5 py-2 hover:text-amber-600 dark:hover:text-amber-300">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-[10px] font-medium tracking-tight mt-1">任務</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#524436] dark:text-stone-400 px-5 py-2 hover:text-amber-600 dark:hover:text-amber-300">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium tracking-tight mt-1">我的</span>
+</div>
+</nav>
+</body></html>
